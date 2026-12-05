@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 project(inflatelib
-    VERSION 0.3.0
+    VERSION 1.0.0
     DESCRIPTION "A Deflate and Deflate64 decompression library"
     HOMEPAGE_URL "https://github.com/microsoft/inflatelib"
     LANGUAGES C CXX
