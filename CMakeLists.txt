@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 project(inflatelib
-    VERSION 0.2
+    VERSION 1.0.0
     DESCRIPTION "A Deflate and Deflate64 decompression library"
     HOMEPAGE_URL "https://github.com/microsoft/inflatelib"
     LANGUAGES C CXX
@@ -8,6 +8,7 @@ project(inflatelib
 
 # "Production" options
 option(INFLATELIB_BUILD_SHARED "Build inflatelib as a shared library" OFF)
+option(INFLATELIB_API_DOC "Generate API documentation" OFF)
 
 # "Test" options
 option(INFLATELIB_TEST "Build tests for local development and CI validation" ON)

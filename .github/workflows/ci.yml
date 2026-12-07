@@ -75,6 +75,15 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      - name: Install/Update Clang
+        if: matrix.compiler == 'clang'
+        run: |
+          choco upgrade llvm -y
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          # Prefer the standalone LLVM installation over Visual Studio's bundled LLVM.
+          Add-Content $env:GITHUB_ENV "LLVM_PATH=C:\Program Files\LLVM\bin"
+
       - name: Find vcvarsall.bat
         run: |
           $VCVarsAll = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere" -latest -find VC\Auxiliary\Build\vcvarsall.bat
@@ -89,6 +98,9 @@ jobs:
             $sanitizerArg = "-f"
           } elseif ("${{matrix.sanitizer}}" -ne "none") {
             $sanitizerArg = @("-s", "${{matrix.sanitizer}}")
+          }
+          if ($env:LLVM_PATH) {
+            $env:PATH = "$env:LLVM_PATH;$env:PATH"
           }
           & cmd /c "$env:VCVarsAll" ${{matrix.arch}} "&" scripts\init.cmd -c ${{matrix.compiler}} -b ${{matrix.config}} $sanitizerArg
 
