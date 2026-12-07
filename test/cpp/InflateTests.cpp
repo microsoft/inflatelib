@@ -295,9 +295,9 @@ TEST_CASE("InflateErrors", "[inflate]")
     checkMajorVersionMismatch("0" INFLATELIB_VERSION_STRING); // Leading zero
     checkMajorVersionMismatch(MAJOR_VERSION_STRING "0.0.0");  // Zero after the correct major version
     checkMajorVersionMismatch(MAJOR_VERSION_STRING);          // Only major version; not a supported form
-    // Different major version - library is older
+    // Different major version - library is older or newer
     checkMajorVersionMismatch(MAKE_VERSION_STRING("9", INFLATELIB_VERSION_MINOR, INFLATELIB_VERSION_PATCH));
-    // TODO: Once we reach a 1.0 release, we can test when the library is newer
+    checkMajorVersionMismatch(MAKE_VERSION_STRING("0", INFLATELIB_VERSION_MINOR, INFLATELIB_VERSION_PATCH));
 }
 
 TEST_CASE("Inflate64Errors", "[inflate64]")

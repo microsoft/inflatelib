@@ -116,17 +116,17 @@ extern "C"
 /**
  * \brief The library version of the headers.
  */
-#define INFLATELIB_VERSION_STRING "0.3.0"
+#define INFLATELIB_VERSION_STRING "1.0.0"
 
 /**
  * \brief The major version number of the library headers.
  */
-#define INFLATELIB_VERSION_MAJOR 0
+#define INFLATELIB_VERSION_MAJOR 1
 
 /**
  * \brief The minor version number of the library headers.
  */
-#define INFLATELIB_VERSION_MINOR 3
+#define INFLATELIB_VERSION_MINOR 0
 
 /**
  * \brief The patch version number of the library headers.
